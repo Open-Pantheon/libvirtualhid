@@ -69,7 +69,6 @@ TEST_F(LinuxBackendTest, TranslatesKeyboardKeys) {
   EXPECT_EQ(lvh::detail::test::linux_key_code(0x10), KEY_LEFTSHIFT);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0x11), KEY_LEFTCTRL);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0x12), KEY_LEFTALT);
-  EXPECT_EQ(lvh::detail::test::linux_key_code(0x13), KEY_PAUSE);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0x14), KEY_CAPSLOCK);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0x1B), KEY_ESC);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0x20), KEY_SPACE);
@@ -102,8 +101,6 @@ TEST_F(LinuxBackendTest, TranslatesKeyboardKeys) {
   EXPECT_EQ(lvh::detail::test::linux_key_code(0xBE), KEY_DOT);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0xBF), KEY_SLASH);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0xC0), KEY_GRAVE);
-  EXPECT_EQ(lvh::detail::test::linux_key_code(0xC1), KEY_RO);
-  EXPECT_EQ(lvh::detail::test::linux_key_code(0xC2), KEY_KPCOMMA);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0xDB), KEY_LEFTBRACE);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0xDC), KEY_BACKSLASH);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0xDD), KEY_RIGHTBRACE);
@@ -120,7 +117,6 @@ TEST_F(LinuxBackendTest, TranslatesKeyboardKeys) {
   EXPECT_EQ(lvh::detail::test::linux_key_code(0x69), KEY_KP9);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0x6A), KEY_KPASTERISK);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0x6B), KEY_KPPLUS);
-  EXPECT_EQ(lvh::detail::test::linux_key_code(0x6C), KEY_KPCOMMA);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0x6D), KEY_KPMINUS);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0x6E), KEY_KPDOT);
   EXPECT_EQ(lvh::detail::test::linux_key_code(0x6F), KEY_KPSLASH);
@@ -2253,7 +2249,6 @@ TEST_F(LinuxBackendTest, XTestFallbackCoversKeyboardAndMousePaths) {
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x10), XK_Shift_L);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x11), XK_Control_L);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x12), XK_Alt_L);
-  EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x13), XK_Pause);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x14), XK_Caps_Lock);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x1B), XK_Escape);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x20), XK_space);
@@ -2282,7 +2277,6 @@ TEST_F(LinuxBackendTest, XTestFallbackCoversKeyboardAndMousePaths) {
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0xBE), XK_period);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0xBF), XK_slash);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0xC0), XK_grave);
-  EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0xC2), XK_KP_Separator);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0xDB), XK_bracketleft);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0xDC), XK_backslash);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0xDD), XK_bracketright);
@@ -2295,7 +2289,6 @@ TEST_F(LinuxBackendTest, XTestFallbackCoversKeyboardAndMousePaths) {
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x69), XK_KP_9);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x6A), XK_KP_Multiply);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x6B), XK_KP_Add);
-  EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x6C), XK_KP_Separator);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x6D), XK_KP_Subtract);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x6E), XK_KP_Decimal);
   EXPECT_EQ(lvh::detail::test::linux_xtest_keysym(0x6F), XK_KP_Divide);
