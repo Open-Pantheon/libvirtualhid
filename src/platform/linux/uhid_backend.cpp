@@ -822,7 +822,7 @@ namespace lvh::detail {
     }
 
     int key_code_to_linux(KeyboardKeyCode key_code) {
-      static constexpr std::array<std::pair<KeyboardKeyCode, int>, 48> special_keys {{
+      static constexpr std::array<std::pair<KeyboardKeyCode, int>, 52> special_keys {{
         {0x08, KEY_BACKSPACE},
         {0x09, KEY_TAB},
         {0x0D, KEY_ENTER},
@@ -832,6 +832,7 @@ namespace lvh::detail {
         {0xA2, KEY_LEFTCTRL},
         {0x12, KEY_LEFTALT},
         {0xA4, KEY_LEFTALT},
+        {0x13, KEY_PAUSE},
         {0x14, KEY_CAPSLOCK},
         {0x1B, KEY_ESC},
         {0x20, KEY_SPACE},
@@ -851,6 +852,7 @@ namespace lvh::detail {
         {0x5D, KEY_COMPOSE},
         {0x6A, KEY_KPASTERISK},
         {0x6B, KEY_KPPLUS},
+        {0x6C, KEY_KPCOMMA},
         {0x6D, KEY_KPMINUS},
         {0x6E, KEY_KPDOT},
         {0x6F, KEY_KPSLASH},
@@ -866,6 +868,10 @@ namespace lvh::detail {
         {0xBE, KEY_DOT},
         {0xBF, KEY_SLASH},
         {0xC0, KEY_GRAVE},
+        // VK_ABNT_C1 and VK_ABNT_C2: the Brazilian keyboard's "/ ?" key (Japanese
+        // "ro") and its keypad's separator.
+        {0xC1, KEY_RO},
+        {0xC2, KEY_KPCOMMA},
         {0xDB, KEY_LEFTBRACE},
         {0xDC, KEY_BACKSLASH},
         {0xDD, KEY_RIGHTBRACE},
@@ -2764,7 +2770,7 @@ namespace lvh::detail {
 
 #if defined(LIBVIRTUALHID_HAVE_XTEST)
     KeySym key_code_to_keysym(KeyboardKeyCode key_code) {
-      static constexpr std::array<std::pair<KeyboardKeyCode, KeySym>, 46> special_keysyms {{
+      static constexpr std::array<std::pair<KeyboardKeyCode, KeySym>, 49> special_keysyms {{
         {0x08, XK_BackSpace},
         {0x09, XK_Tab},
         {0x0D, XK_Return},
@@ -2774,6 +2780,7 @@ namespace lvh::detail {
         {0xA2, XK_Control_L},
         {0x12, XK_Alt_L},
         {0xA4, XK_Alt_L},
+        {0x13, XK_Pause},
         {0x14, XK_Caps_Lock},
         {0x1B, XK_Escape},
         {0x20, XK_space},
@@ -2792,6 +2799,7 @@ namespace lvh::detail {
         {0x5D, XK_Menu},
         {0x6A, XK_KP_Multiply},
         {0x6B, XK_KP_Add},
+        {0x6C, XK_KP_Separator},
         {0x6D, XK_KP_Subtract},
         {0x6E, XK_KP_Decimal},
         {0x6F, XK_KP_Divide},
@@ -2807,6 +2815,7 @@ namespace lvh::detail {
         {0xBE, XK_period},
         {0xBF, XK_slash},
         {0xC0, XK_grave},
+        {0xC2, XK_KP_Separator},
         {0xDB, XK_bracketleft},
         {0xDC, XK_backslash},
         {0xDD, XK_bracketright},
